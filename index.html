@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuzzy Logic &amp; Inference Studio</title>
+  <meta name="description" content="Mathematically rigorous interactive educational laboratory for Fuzzy Sets, Fuzzy Relations, Fuzzy Propositions & Tautologies, Mamdani FIS, and Sugeno (TSK) FIS." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="7" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M6 27 L14 9 L22 27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M14 27 L22 13 L30 27" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round" opacity="0.9" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Fuzzy Logic &amp; Inference Studio</div>
+          <div class="brand-sub">CS Theory &amp; Control Lab</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Modules">
+        <div class="nav-section-label">CORE MODULES</div>
+        <button type="button" class="nav-item active" data-module="sets">
+          <span class="nav-num">01</span>
+          <span class="nav-text">
+            <strong>Classical vs. Fuzzy Sets</strong>
+            <small>Ops, α-cuts, LEM &amp; LNC</small>
+          </span>
+          <span class="nav-score" id="score-sets">0/4</span>
+        </button>
+        <button type="button" class="nav-item" data-module="relations">
+          <span class="nav-num">02</span>
+          <span class="nav-text">
+            <strong>Relations &amp; Composition</strong>
+            <small>Max-Min, Prod, Closure</small>
+          </span>
+          <span class="nav-score" id="score-relations">0/4</span>
+        </button>
+        <button type="button" class="nav-item" data-module="logic">
+          <span class="nav-num">03</span>
+          <span class="nav-text">
+            <strong>Propositions &amp; Tautology</strong>
+            <small>5 Implications &amp; Truth</small>
+          </span>
+          <span class="nav-score" id="score-logic">0/4</span>
+        </button>
+        <button type="button" class="nav-item" data-module="mamdani">
+          <span class="nav-num">04</span>
+          <span class="nav-text">
+            <strong>Mamdani FIS</strong>
+            <small>4-Stage &amp; 3D Surface</small>
+          </span>
+          <span class="nav-score" id="score-mamdani">0/4</span>
+        </button>
+        <button type="button" class="nav-item" data-module="sugeno">
+          <span class="nav-num">05</span>
+          <span class="nav-text">
+            <strong>Sugeno (TSK) FIS</strong>
+            <small>Weighted Avg &amp; Diff</small>
+          </span>
+          <span class="nav-score" id="score-sugeno">0/4</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="foot-btn" id="btn-cheatsheet">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 2h10v12H3zM5.5 5h5M5.5 8h5M5.5 11h3"/></svg>
+          Formula Reference
+        </button>
+        <button type="button" class="foot-btn" id="btn-theme">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/><circle cx="8" cy="8" r="2.8"/></svg>
+          <span id="theme-label">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-menu" id="btn-menu" aria-label="Toggle sidebar">☰</button>
+          <div>
+            <h1 id="module-title">Classical vs. Fuzzy Set Operations</h1>
+            <p id="module-desc" class="topbar-sub">Side-by-side comparison of crisp Boolean logic and graded membership functions.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <label class="preset-wrap">
+            <span class="muted xs">Preset</span>
+            <select id="preset-select" class="select-sm" aria-label="Select preset scenario"></select>
+          </label>
+          <button type="button" class="btn-hdr" id="btn-exam-toggle">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 8.5 6 12l7.5-8"/></svg>
+            <span>Exam Check</span>
+            <span class="hdr-badge" id="exam-badge">0/4</span>
+          </button>
+          <button type="button" class="btn-hdr primary" id="btn-trace-toggle">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h10M3 8h10M3 12h6"/></svg>
+            <span>Proof / Trace</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible Exam Check Panel -->
+      <section class="exam-panel hidden" id="exam-panel" aria-label="Module Exam Check"></section>
+
+      <!-- Active Module Workspace -->
+      <main class="workspace" id="workspace"></main>
+    </div>
+  </div>
+
+  <!-- Right Slide-over Step-by-Step Proof / Trace Drawer -->
+  <aside class="trace-drawer" id="trace-drawer" aria-label="Step-by-step mathematical proof and trace">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker">DERIVATION</div>
+        <h2 id="trace-title">Step-by-Step Proof / Trace</h2>
+      </div>
+      <button type="button" class="btn-close" id="btn-trace-close" aria-label="Close drawer">×</button>
+    </div>
+    <div class="drawer-actions">
+      <button type="button" class="btn-xs primary" id="btn-trace-copy">Copy Full LaTeX</button>
+      <button type="button" class="btn-xs" id="btn-trace-dl">Download .tex</button>
+    </div>
+    <div class="drawer-body" id="trace-body"></div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Formula Reference Modal -->
+  <div class="modal-wrap hidden" id="cheatsheet-modal" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+    <div class="modal-card">
+      <div class="drawer-head">
+        <div>
+          <div class="drawer-kicker">QUICK REFERENCE</div>
+          <h2 id="cs-title">Core Fuzzy Logic Formula Sheet</h2>
+        </div>
+        <button type="button" class="btn-close" id="btn-cs-close" aria-label="Close formula sheet">×</button>
+      </div>
+      <div class="modal-body" id="cheatsheet-body"></div>
+    </div>
+  </div>
+
+  <script src="js/math.js"></script>
+  <script src="js/latex.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/exam-data.js"></script>
+  <script src="js/mod-sets.js"></script>
+  <script src="js/mod-relations.js"></script>
+  <script src="js/mod-logic.js"></script>
+  <script src="js/mod-mamdani.js"></script>
+  <script src="js/mod-sugeno.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
